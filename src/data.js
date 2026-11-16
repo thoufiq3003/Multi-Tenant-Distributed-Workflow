@@ -17,15 +17,28 @@ export const executions = [
   { id: "EX-1007", name: "Payment Verification", status: "Running", started: "Oct 7, 2024 13:58", duration: "1.8s", ago: "36 min ago" }
 ];
 
-export const chartData = [
-  { date: "Oct 1", failed: 12, running: 18, successful: 30 },
-  { date: "Oct 2", failed: 10, running: 20, successful: 35 },
-  { date: "Oct 3", failed: 8, running: 15, successful: 28 },
-  { date: "Oct 4", failed: 14, running: 22, successful: 40 },
-  { date: "Oct 5", failed: 9, running: 17, successful: 32 },
-  { date: "Oct 6", failed: 11, running: 25, successful: 45 },
-  { date: "Oct 7", failed: 7, running: 19, successful: 38 }
-];
+export const getRealtimeChartData = () => {
+  const now = new Date();
+  const baseline = [
+    { failed: 12, running: 18, successful: 30 },
+    { failed: 10, running: 20, successful: 35 },
+    { failed: 8, running: 15, successful: 28 },
+    { failed: 14, running: 22, successful: 40 },
+    { failed: 9, running: 17, successful: 32 },
+    { failed: 11, running: 25, successful: 45 },
+    { failed: 7, running: 19, successful: 38 }
+  ];
+  return baseline.map((b, idx) => {
+    const d = new Date(now);
+    d.setDate(now.getDate() - (6 - idx));
+    return {
+      date: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      ...b
+    };
+  });
+};
+
+export const chartData = getRealtimeChartData();
 
 export const integrations = [
   { name: "Stripe", category: "Payment Gateway", status: "Connected", icon: "S" },

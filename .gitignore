@@ -1,23 +1,49 @@
+# Dependencies
 node_modules/
 backend/node_modules/
-backend/.env
+
+# Environment Variables & Secrets (Keep .env.example tracked, ignore all real secrets)
 .env
-.DS_Store
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.env
+*.env.local
+
+# Certificates, Keys & Credentials
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
+
+# Production Builds
 dist/
+build/
+
+# Logs & Diagnostics
+*.log
 backend/logs/
-
-# OS generated files
-Thumbs.db
-ehthumbs.db
-*.orig
-
-# Editor and IDE directories
-.idea/
-*.swp
-*.swo
-
-# Runtime logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Test Coverage
+coverage/
+.nyc_output/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+*.orig
+
+# Editor & IDE Directories
+.idea/
+.vscode/
+*.swp
+*.swo

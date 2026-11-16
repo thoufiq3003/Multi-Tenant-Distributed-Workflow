@@ -3,7 +3,7 @@ import vm from 'node:vm';
 /**
  * Executes user-defined JavaScript transformation code inside an isolated, secure runtime sandbox.
  * 
- * Complies with Zaalima Week 3 requirement:
+ * Enterprise Security Standard:
  * - Restricts access to Node.js internals (process, require, fs, child_process, eval).
  * - Enforces strict execution timeout to eliminate infinite loops (while(true)).
  * - Safely returns transformed objects back to workflow execution context.

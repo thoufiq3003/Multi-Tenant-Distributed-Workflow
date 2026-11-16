@@ -1,7 +1,7 @@
 /**
  * Aegisflow — 1,000+ Concurrent Distributed Execution Pipelines Stress Test
  * 
- * Complies with Zaalima Week 4 requirement:
+ * High-Throughput Orchestrator Benchmark:
  * "Run stress testing against the orchestrator with 1,000+ concurrent distributed execution pipelines."
  * 
  * Usage:

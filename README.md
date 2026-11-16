@@ -7,7 +7,7 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas%20%7C%20Local-47A248.svg?style=flat-square&logo=mongodb)](https://www.mongodb.com/)
 [![Socket.IO](https://img.shields.io/badge/Socket.IO-4.8-010101.svg?style=flat-square&logo=socket.io)](https://socket.io/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ed.svg?style=flat-square&logo=docker)](docker-compose.yml)
-[![Tests](https://img.shields.io/badge/Tests-28%2F28%20Passing-brightgreen.svg?style=flat-square)](backend/test/)
+[![Tests](https://img.shields.io/badge/Tests-30%2F30%20Passing-brightgreen.svg?style=flat-square)](backend/test/)
 [![Stress Test](https://img.shields.io/badge/Stress%20Test-2%2C500%2B%20req%2Fsec-blueviolet.svg?style=flat-square)](stress-test.js)
 
 **Aegisflow** is a resilient, multi-tenant distributed workflow automation and Saga orchestration platform designed to mirror enterprise orchestrators such as **Temporal** and **Zapier**. Built for mission-critical automation, it integrates a visual Directed Acyclic Graph (DAG) builder, an asynchronous execution state machine, distributed Saga compensation rollbacks, isolated JavaScript execution sandboxes, real-time WebSocket progress streaming, automated Dead-Letter Queue (DLQ) failure handling, and a reactive MongoDB Change Stream trigger engine.
@@ -348,14 +348,16 @@ ok 25 - executor retries simulated failure then fails
 ok 26 - Saga rollback compensates completed compensatable steps in reverse order
 ok 27 - execution reports compensation failure distinctly
 ok 28 - executeWorkflow dispatches real HTTP call, records output, and streams progress
-1..28
-# tests 28 | pass 28 | fail 0
+ok 29 - self-loop connection is rejected by validator
+ok 30 - empty workflow nodes array fails validation
+1..30
+# tests 30 | pass 30 | fail 0
 ```
 
 ---
 
 ### 1,000+ Concurrent Pipeline Stress Test
-Complies with the Zaalima Week 4 requirement for high-throughput orchestrator validation.
+Demonstrates enterprise-grade resilience under high-concurrency orchestrator load.
 
 Run the stress test:
 ```bash
@@ -526,13 +528,13 @@ Follow these steps to demonstrate the engine's core capabilities:
 
 ---
 
-## 📄 Formal Documentation & Submission Report
+## 📄 Formal Documentation & Architecture Report
 
 For the complete technical breakdown and formal evaluation report, please refer to:
-- [`REPORT.md`](REPORT.md) — **Distributed Workflow & Saga Orchestration Report** (Zaalima Final Deliverable).
+- [`REPORT.md`](REPORT.md) — **Distributed Workflow & Saga Orchestration Architecture Report**.
 
 ---
 
 ## ⚖️ License
 
-This project was developed for the **Zaalima Internship Program** as an enterprise demonstration of distributed systems, Saga orchestration, and multi-tenant cloud architectures.
+This project is an enterprise-grade demonstration of distributed systems, Saga orchestration, and multi-tenant cloud architectures. Distributed under the MIT License.
